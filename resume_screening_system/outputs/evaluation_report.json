@@ -1,0 +1,144 @@
+{
+  "evaluation_date": "2026-04-17 00:07:32",
+  "system_performance": {},
+  "skill_analysis": {
+    "total_job_skills": 11,
+    "total_candidate_skills": 100,
+    "covered_skills": 11,
+    "uncovered_skills": 0,
+    "skill_coverage_rate": 1.0,
+    "top_5_skills": [
+      [
+        "r",
+        15
+      ],
+      [
+        "python",
+        13
+      ],
+      [
+        "sql",
+        12
+      ],
+      [
+        "reinforcement learning",
+        10
+      ],
+      [
+        "terraform",
+        9
+      ]
+    ],
+    "gap_analysis": {
+      "overall_missing_skills": {},
+      "job_specific_gaps": {},
+      "critical_missing_skills": []
+    }
+  },
+  "ranking_quality": {
+    "mean_score": 0.46440070443432724,
+    "std_score": 0.06403495609321797,
+    "min_score": 0.23214285714285712,
+    "max_score": 0.6916161134697842,
+    "score_range": 0.45947325632692715,
+    "high_score_percentage": 0.0,
+    "medium_score_percentage": 0.8390243902439024,
+    "low_score_percentage": 0.16097560975609757
+  },
+  "candidate_distribution": {
+    "candidates_per_job": {
+      "Procurement Manager": 15,
+      "Architectural Designer": 15,
+      "Art Teacher": 15,
+      "Environmental Consultant": 15,
+      "Event Planner": 15,
+      "Architect": 15,
+      "Family Lawyer": 15,
+      "Account Manager": 15,
+      "Business Development Manager": 15,
+      "Network Engineer": 15,
+      "IT Manager": 15,
+      "HR Coordinator": 15,
+      "Human Resources Manager": 15,
+      "Customer Support Specialist": 15,
+      "Content Writer": 15,
+      "Network Administrator": 15,
+      "Chemical Analyst": 15,
+      "Psychologist": 15,
+      "Software Engineer": 15,
+      "Physician Assistant": 15,
+      "Financial Advisor": 15,
+      "Litigation Attorney": 15,
+      "Front-End Developer": 15,
+      "IT Support Specialist": 15,
+      "Paralegal": 15,
+      "Legal Counsel": 15,
+      "UX/UI Designer": 15,
+      "Social Media Coordinator": 15,
+      "Tax Consultant": 15,
+      "Electrical Designer": 15,
+      "UX Researcher": 15,
+      "Systems Administrator": 15,
+      "Customer Service Manager": 15,
+      "UI Developer": 15,
+      "Sales Associate": 15,
+      "Mechanical Engineer": 15,
+      "HR Manager": 15,
+      "Environmental Engineer": 15,
+      "Office Manager": 15,
+      "Marketing Analyst": 15,
+      "Network Analyst": 15
+    },
+    "job_popularity": {
+      "Procurement Manager": 0.48792054406808216,
+      "Architectural Designer": 0.4999412853439654,
+      "Art Teacher": 0.4852729154682053,
+      "Environmental Consultant": 0.4952874768683027,
+      "Event Planner": 0.47904761904761906,
+      "Architect": 0.4842006089287676,
+      "Family Lawyer": 0.3190476190476189,
+      "Account Manager": 0.48225797185051805,
+      "Business Development Manager": 0.48769533732254355,
+      "Network Engineer": 0.4946764812510664,
+      "IT Manager": 0.500222453997586,
+      "HR Coordinator": 0.47904761904761906,
+      "Human Resources Manager": 0.48095951961493577,
+      "Customer Support Specialist": 0.49399811960682144,
+      "Content Writer": 0.4903332266428497,
+      "Network Administrator": 0.4888349389089893,
+      "Chemical Analyst": 0.4996755839839931,
+      "Psychologist": 0.49131446622063274,
+      "Software Engineer": 0.3952993423803463,
+      "Physician Assistant": 0.47904761904761906,
+      "Financial Advisor": 0.35249719032732635,
+      "Litigation Attorney": 0.37219152421327967,
+      "Front-End Developer": 0.4922729237990365,
+      "IT Support Specialist": 0.4846185084243696,
+      "Paralegal": 0.4868608844061505,
+      "Legal Counsel": 0.48269112705619294,
+      "UX/UI Designer": 0.5008846663033313,
+      "Social Media Coordinator": 0.48314884135271186,
+      "Tax Consultant": 0.40045426230988684,
+      "Electrical Designer": 0.5030182828617199,
+      "UX Researcher": 0.5079365100561071,
+      "Systems Administrator": 0.4889538968814121,
+      "Customer Service Manager": 0.49333731517861457,
+      "UI Developer": 0.4984192647860828,
+      "Sales Associate": 0.3918902997606684,
+      "Mechanical Engineer": 0.4969113646209964,
+      "HR Manager": 0.36483106375684393,
+      "Environmental Engineer": 0.48115718616852726,
+      "Office Manager": 0.37904761904761897,
+      "Marketing Analyst": 0.3622211531765659,
+      "Network Analyst": 0.5030042486718939
+    },
+    "candidate_competition": {
+      "avg_jobs_per_candidate": 41.0,
+      "max_jobs_per_candidate": 41,
+      "min_jobs_per_candidate": 41
+    }
+  },
+  "recommendations": [
+    "Low percentage of high-scoring candidates. Consider reviewing job requirements or expanding search criteria."
+  ]
+}

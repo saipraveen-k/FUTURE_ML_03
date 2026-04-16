@@ -1,0 +1,22 @@
+SKILL ANALYSIS REPORT
+==============================
+
+Total Resume Skills: 100
+Total Job Skills: 11
+Common Skills: 11
+Missing Skills: 0
+
+Common Skills:
+  - aws
+  - communication
+  - deep learning
+  - go
+  - marketing
+  - negotiation
+  - presentation
+  - r
+  - sales
+  - strategy
+  - tensorflow
+
+Missing Skills:

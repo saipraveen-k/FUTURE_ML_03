@@ -1,0 +1,76 @@
+RESUME SCREENING SYSTEM - EVALUATION REPORT
+==================================================
+
+Generated on: 2026-04-17 00:07:32
+
+SKILL ANALYSIS
+--------------------
+Total Job Skills: 11
+Total Candidate Skills: 100
+Skill Coverage Rate: 100.00%
+Covered Skills: 11
+Uncovered Skills: 0
+
+Top 5 Skills:
+  - r: 15 candidates
+  - python: 13 candidates
+  - sql: 12 candidates
+  - reinforcement learning: 10 candidates
+  - terraform: 9 candidates
+
+RANKING QUALITY
+--------------------
+Mean Score: 0.464
+Score Range: 0.459
+High Score Candidates: 0.0%
+Medium Score Candidates: 83.9%
+Low Score Candidates: 16.1%
+
+CANDIDATE DISTRIBUTION
+-------------------------
+Candidates per Job:
+  - Procurement Manager: 15 candidates
+  - Architectural Designer: 15 candidates
+  - Art Teacher: 15 candidates
+  - Environmental Consultant: 15 candidates
+  - Event Planner: 15 candidates
+  - Architect: 15 candidates
+  - Family Lawyer: 15 candidates
+  - Account Manager: 15 candidates
+  - Business Development Manager: 15 candidates
+  - Network Engineer: 15 candidates
+  - IT Manager: 15 candidates
+  - HR Coordinator: 15 candidates
+  - Human Resources Manager: 15 candidates
+  - Customer Support Specialist: 15 candidates
+  - Content Writer: 15 candidates
+  - Network Administrator: 15 candidates
+  - Chemical Analyst: 15 candidates
+  - Psychologist: 15 candidates
+  - Software Engineer: 15 candidates
+  - Physician Assistant: 15 candidates
+  - Financial Advisor: 15 candidates
+  - Litigation Attorney: 15 candidates
+  - Front-End Developer: 15 candidates
+  - IT Support Specialist: 15 candidates
+  - Paralegal: 15 candidates
+  - Legal Counsel: 15 candidates
+  - UX/UI Designer: 15 candidates
+  - Social Media Coordinator: 15 candidates
+  - Tax Consultant: 15 candidates
+  - Electrical Designer: 15 candidates
+  - UX Researcher: 15 candidates
+  - Systems Administrator: 15 candidates
+  - Customer Service Manager: 15 candidates
+  - UI Developer: 15 candidates
+  - Sales Associate: 15 candidates
+  - Mechanical Engineer: 15 candidates
+  - HR Manager: 15 candidates
+  - Environmental Engineer: 15 candidates
+  - Office Manager: 15 candidates
+  - Marketing Analyst: 15 candidates
+  - Network Analyst: 15 candidates
+
+RECOMMENDATIONS
+--------------------
+1. Low percentage of high-scoring candidates. Consider reviewing job requirements or expanding search criteria.

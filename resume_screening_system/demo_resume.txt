@@ -1,0 +1,41 @@
+John Doe
+Senior Data Scientist
+Email: john.doe@email.com | Phone: (555) 123-4567
+
+PROFESSIONAL SUMMARY
+Experienced Data Scientist with 5 years of expertise in machine learning, deep learning, and statistical analysis. Proficient in Python, R, SQL, and various ML frameworks including TensorFlow and PyTorch. Strong background in data visualization, predictive modeling, and deploying ML solutions in production environments.
+
+TECHNICAL SKILLS
+- Programming Languages: Python, R, SQL, JavaScript
+- Machine Learning: TensorFlow, PyTorch, scikit-learn, Keras
+- Data Visualization: Tableau, Power BI, Matplotlib, Seaborn
+- Big Data: Apache Spark, Hadoop, Kafka
+- Cloud Platforms: AWS, Google Cloud, Azure
+- Databases: PostgreSQL, MongoDB, Redis
+- Tools: Git, Docker, Kubernetes, Jenkins
+
+WORK EXPERIENCE
+Senior Data Scientist | Tech Corp Inc. | 2020-Present
+- Developed and deployed machine learning models for customer churn prediction
+- Built recommendation systems using collaborative filtering and deep learning
+- Led data pipeline optimization projects reducing processing time by 40%
+- Mentored junior data scientists and conducted code reviews
+
+Data Analyst | Data Solutions LLC | 2018-2020
+- Analyzed large datasets using SQL and Python to identify business trends
+- Created interactive dashboards using Tableau for executive reporting
+- Automated data collection processes reducing manual effort by 60%
+
+EDUCATION
+Master of Science in Data Science | Stanford University | 2018
+Bachelor of Science in Computer Science | UC Berkeley | 2016
+
+PROJECTS
+- Customer Segmentation: Developed clustering algorithms using K-means and hierarchical clustering
+- Fraud Detection: Built anomaly detection system using isolation forests and autoencoders
+- Sentiment Analysis: Created NLP pipeline using BERT for customer review analysis
+
+CERTIFICATIONS
+- AWS Certified Machine Learning Specialist
+- Google Cloud Professional Data Engineer
+- TensorFlow Developer Certificate
