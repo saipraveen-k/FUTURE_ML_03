@@ -22,9 +22,10 @@ resume_screening_system/
 |
 |__ data/
 |   |__ resumes.csv              # Candidate resume data
-|   |__ job_description.csv      # Job description data
+|   |__ sample_jobs.csv          # 12 sample jobs, so everything runs out of the box
 |
 |__ src/
+|   |__ load_data.py             # Loads the data and uploaded resumes
 |   |__ preprocess.py            # Text preprocessing module
 |   |__ skill_extraction.py      # Skill extraction module
 |   |__ vectorize.py             # TF-IDF vectorization
@@ -44,6 +45,7 @@ resume_screening_system/
 |   |__ evaluation_report.json   # Evaluation report
 |   |__ visualizations/          # Analysis plots
 |
+|__ tests/                       # pytest tests
 |__ requirements.txt             # Python dependencies
 |__ README.md                   # Project documentation
 |__ main.py                     # Main execution script
@@ -54,7 +56,7 @@ resume_screening_system/
 1. Clone the repository:
 ```bash
 git clone https://github.com/saipraveen-k/FUTURE_ML_03
-cd resume_screening_system
+cd FUTURE_ML_03/resume_screening_system
 ```
 
 2. Install dependencies:
@@ -100,12 +102,17 @@ candidate_id,candidate_name,resume_text,email,phone,experience_years
 ```
 
 #### Job Descriptions (job_descriptions.csv)
+
+The full job dataset is too large for this repository, so `data/sample_jobs.csv` is used until you add your own
+`data/job_descriptions.csv`. Only `Job Id`, `Job Title`, `Job Description` and `skills` are needed; this is a row of
+the full dataset:
+
 ```csv
 Job Id,Experience,Qualifications,Salary Range,location,Country,latitude,longitude,Work Type,Company Size,Job Posting Date,Preference,Contact Person,Contact,Job Title,Role,Job Portal,Job Description,Benefits,skills,Responsibilities,Company,Company Profile
 1089843540111562,5 to 15 Years,M.Tech,$59K-$99K,Douglas,Isle of Man,54.2361,-4.5481,Intern,26801,2022-04-24,Female,Brandon Cunningham,001-381-930-7517x737,Digital Marketing Specialist,Social Media Manager,Snagajob,"Social Media Managers oversee...",{'Flexible Spending Accounts (FSAs), Relocation Assistance, Legal Assistance, Employee Recognition Programs, Financial Counseling'},"Social media platforms (e.g., Facebook, Twitter, Instagram) Content creation and scheduling Social media analytics and insights Community engagement Paid social advertising","Manage and grow social media accounts...",Icahn Enterprises,"{""Sector"":""Diversified"",""Industry"":""Diversified Financials"",""City"":""Sunny Isles Beach"",""State"":""Florida"",""Zip"":""33160"",""Website"":""www.ielp.com"",""Ticker"":""IEP"",""CEO"":""David Willetts""}"
 ```
 
-**Note**: The system processes a sample of 50 jobs from the large dataset (1.6M+ records) for optimal performance.
+**Note**: From a larger file, 50 jobs are picked at random to keep it fast.
 
 ## System Architecture
 
@@ -116,10 +123,8 @@ Job Id,Experience,Qualifications,Salary Range,location,Country,latitude,longitud
 - Custom skill preservation
 
 ### 2. Skill Extraction
-- Keyword matching with comprehensive skill database
-- Named Entity Recognition (NER)
-- Pattern-based extraction
-- Skill categorization and normalization
+- Whole-word matching against a skill database, so "experience" does not count as knowing R
+- Synonyms ("sklearn", "k8s", "Node.js") and skill categories
 
 ### 3. Feature Extraction
 - TF-IDF vectorization
@@ -163,32 +168,27 @@ The system provides comprehensive metrics for recruitment optimization:
 - **Quality Focus**: Identifies best-fit candidates quickly
 - **Data-Driven**: Objective evaluation based on multiple factors
 - **Skill Insights**: Identifies training and recruitment opportunities
-- **Scalability**: Processes large datasets (1.6M+ job records) efficiently
-- **Real-World Data**: Uses actual job postings for diverse roles
 
 ## Sample Results
 
-Based on our test dataset (15 resumes, 50 job positions sampled from 1.6M+ records):
+`python main.py` on the included data (15 resumes, 12 sample jobs):
 
 ```
 KEY METRICS:
-- Skill Coverage Rate: 97.8%
-- Average Match Score: 0.442
+- Skill Coverage Rate: 52.3%
+- Average Match Score: 0.216
 - High Score Candidates: 0.0%
 
-TOP CANDIDATES:
-1. Amanda Garcia: 0.509
-2. John Smith: 0.474
-3. James Lee: 0.459
-4. Michael Chen: 0.452
-5. Daniel Thompson: 0.450
-
-BUSINESS IMPACT:
-- Processing time saved: 167.0 hours
-- Efficiency improvement: 89.1%
-- Total candidate-job matches: 615
-- Dataset processed: 1.6M+ job descriptions
+TOP CANDIDATES (average over all jobs):
+1. Sarah Johnson: 0.258
+2. Robert Wilson: 0.240
+3. Michael Chen: 0.239
+4. Amanda Garcia: 0.234
+5. Maria Rodriguez: 0.230
 ```
+
+Averages are low because every candidate is scored against every job, from data scientist to art teacher. The best
+matches per job are in `outputs/job_summary.csv`.
 
 ## Dashboard Features
 
@@ -251,6 +251,7 @@ Extend the `TextPreprocessor` class in `src/preprocess.py` for domain-specific t
 - **scikit-learn**: Machine learning algorithms
 - **spacy**: Natural language processing
 - **nltk**: Text processing libraries
+- **pypdf**: Reads uploaded PDF resumes
 - **matplotlib**: Data visualization
 - **seaborn**: Statistical visualization
 - **streamlit**: Interactive dashboard
@@ -306,7 +307,6 @@ Directory containing all generated plots and charts.
 - Dependency on quality of job descriptions
 
 ### Future Enhancements
-- Resume PDF parsing
 - Video interview analysis
 - Social media profile integration
 - Machine learning model improvement

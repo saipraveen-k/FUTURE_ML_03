@@ -5,38 +5,15 @@ This module handles extraction of technical and professional skills from:
 - Resumes
 - Job descriptions
 
-Uses keyword matching and NLP techniques to identify relevant skills.
+Finds known skills as whole words, so "experience" does not count as knowing R.
 """
 
 import re
-import spacy
-from typing import List, Set, Dict, Tuple
-from collections import Counter
+from typing import List, Dict
 
-# Load spaCy model
-try:
-    nlp = spacy.load("en_core_web_sm")
-except OSError:
-    print("Using basic text processing for skill extraction...")
-    # Create a minimal nlp object for basic functionality
-    import re
-    import string
-    class BasicNLP:
-        def __init__(self):
-            pass
-        
-        def __call__(self, text):
-            # Simple tokenization
-            words = re.findall(r'\b\w+\b', text)
-            
-            class BasicToken:
-                def __init__(self, word):
-                    self.text = word
-                    self.label_ = 'SKILL'  # Default label
-            
-            return [BasicToken(word) for word in words]
-    
-    nlp = BasicNLP()
+# Everyday words as well as skills, so these count only when written exactly like this
+CASE_SENSITIVE = {'r': 'R', 'go': 'Go'}
+
 
 class SkillExtractor:
     """
@@ -45,8 +22,6 @@ class SkillExtractor:
     
     def __init__(self):
         """Initialize the skill extractor with predefined skill categories."""
-        self.nlp = nlp
-        
         # Comprehensive skill database organized by categories
         self.skill_database = {
             'programming_languages': [
@@ -100,6 +75,15 @@ class SkillExtractor:
         
         # Create skill variations and synonyms
         self.skill_variations = self._create_skill_variations()
+        self._patterns = {skill: self._compile(skill) for skill in self.all_skills}
+    
+    def _compile(self, skill: str) -> 're.Pattern':
+        """Match a skill or one of its variations as whole words."""
+        if skill in CASE_SENSITIVE:
+            return re.compile(rf'(?<![\w&]){CASE_SENSITIVE[skill]}(?![\w&])')
+        names = {skill, *self.skill_variations.get(skill, [])}
+        words = '|'.join(re.escape(name).replace(r'\ ', r'[\s-]+') for name in sorted(names, key=len, reverse=True))
+        return re.compile(rf'(?<!\w)(?:{words})(?![\w+#])', re.IGNORECASE)
     
     def _create_skill_variations(self) -> Dict[str, List[str]]:
         """
@@ -154,145 +138,18 @@ class SkillExtractor:
         
         return skill
     
-    def extract_skills_by_keyword_matching(self, text: str) -> List[str]:
+    def extract_skills(self, text: str) -> List[str]:
         """
-        Extract skills using keyword matching with variations.
+        Find the known skills mentioned in a text.
         
         Args:
             text (str): Input text to extract skills from
             
         Returns:
-            List[str]: List of extracted skills
+            List[str]: Normalized skills, each listed once
         """
-        text_lower = text.lower()
-        extracted_skills = []
-        
-        # Check each skill and its variations
-        for skill in self.all_skills:
-            skill_found = False
-            
-            # Direct matching
-            if skill.lower() in text_lower:
-                skill_found = True
-            else:
-                # Check variations
-                variations = self.skill_variations.get(skill.lower(), [skill])
-                for variation in variations:
-                    if variation.lower() in text_lower:
-                        skill_found = True
-                        break
-            
-            if skill_found:
-                extracted_skills.append(skill)
-        
-        return list(set(extracted_skills))  # Remove duplicates
-    
-    def extract_skills_by_ner(self, text: str) -> List[str]:
-        """
-        Extract skills using spaCy Named Entity Recognition.
-        
-        Args:
-            text (str): Input text to extract skills from
-            
-        Returns:
-            List[str]: List of extracted skills
-        """
-        doc = self.nlp(text)
-        extracted_skills = []
-        
-        # Handle both spaCy doc and basic NLP objects
-        if hasattr(doc, 'ents'):
-            # spaCy doc object
-            for ent in doc.ents:
-                # Check if entity text matches any skill
-                entity_text = ent.text.lower()
-                for skill in self.all_skills:
-                    if skill.lower() in entity_text or entity_text in skill.lower():
-                        extracted_skills.append(skill)
-        else:
-            # Basic NLP object (list of tokens)
-            for token in doc:
-                # Check if token text matches any skill
-                token_text = token.text.lower()
-                for skill in self.all_skills:
-                    if skill.lower() in token_text or token_text in skill.lower():
-                        extracted_skills.append(skill)
-        
-        return list(set(extracted_skills))
-    
-    def extract_skills_by_pattern_matching(self, text: str) -> List[str]:
-        """
-        Extract skills using regex patterns for common skill formats.
-        
-        Args:
-            text (str): Input text to extract skills from
-            
-        Returns:
-            List[str]: List of extracted skills
-        """
-        extracted_skills = []
-        
-        # Pattern for skills in parentheses or after colons
-        patterns = [
-            r'\(([^)]*[a-zA-Z]{2,}[^)]*)\)',  # Skills in parentheses
-            r':\s*([^.]*[a-zA-Z]{2,}[^.]*)',   # Skills after colon
-            r'proficient in\s+([^.]*[a-zA-Z]{2,}[^.]*)',  # After "proficient in"
-            r'experience with\s+([^.]*[a-zA-Z]{2,}[^.]*)', # After "experience with"
-            r'skilled in\s+([^.]*[a-zA-Z]{2,}[^.]*)',     # After "skilled in"
-        ]
-        
-        for pattern in patterns:
-            matches = re.findall(pattern, text, re.IGNORECASE)
-            for match in matches:
-                # Split by common separators and check for skills
-                potential_skills = re.split(r'[,;\/&\s+and\s+]', match)
-                for potential_skill in potential_skills:
-                    potential_skill = potential_skill.strip().lower()
-                    if len(potential_skill) >= 2:
-                        for skill in self.all_skills:
-                            if skill.lower() in potential_skill or potential_skill in skill.lower():
-                                extracted_skills.append(skill)
-        
-        return list(set(extracted_skills))
-    
-    def extract_skills(self, text: str, methods: List[str] = None) -> List[str]:
-        """
-        Extract skills using multiple methods and combine results.
-        
-        Args:
-            text (str): Input text to extract skills from
-            methods (List[str]): List of methods to use ['keyword', 'ner', 'pattern']
-            
-        Returns:
-            List[str]: List of extracted skills
-        """
-        if methods is None:
-            methods = ['keyword', 'ner', 'pattern']
-        
-        all_extracted_skills = []
-        
-        if 'keyword' in methods:
-            keyword_skills = self.extract_skills_by_keyword_matching(text)
-            all_extracted_skills.extend(keyword_skills)
-        
-        if 'ner' in methods:
-            ner_skills = self.extract_skills_by_ner(text)
-            all_extracted_skills.extend(ner_skills)
-        
-        if 'pattern' in methods:
-            pattern_skills = self.extract_skills_by_pattern_matching(text)
-            all_extracted_skills.extend(pattern_skills)
-        
-        # Normalize and deduplicate
-        normalized_skills = []
-        seen = set()
-        for skill in all_extracted_skills:
-            normalized = self.normalize_skill(skill)
-            if normalized not in seen:
-                seen.add(normalized)
-                normalized_skills.append(normalized)
-        
-        return normalized_skills
+        found = (self.normalize_skill(skill) for skill in self.all_skills if self._patterns[skill].search(text))
+        return list(dict.fromkeys(found))
     
     def get_skill_categories(self, skills: List[str]) -> Dict[str, List[str]]:
         """
