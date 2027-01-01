@@ -29,7 +29,7 @@ except OSError:
         try:
             # Fallback: install directly via pip
             subprocess.run([sys.executable, "-m", "pip", "install", "--no-cache-dir", 
-                          "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl"], check=True)
+                          "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"], check=True)
             nlp = spacy.load("en_core_web_sm")
         except:
             print("Failed to download spaCy model. Using basic text processing.")

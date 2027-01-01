@@ -795,7 +795,7 @@ def render_sidebar(system_data):
         "🚀 Analyze Resume",
         type="primary",
         key="analyze_button",
-        use_container_width=True
+        width='stretch'
     )
     st.markdown("</div>", unsafe_allow_html=True)
     
@@ -965,7 +965,7 @@ def render_ranking_table(system_data):
         return [''] * len(row)
     
     styled_df = df.style.apply(highlight_current, axis=1)
-    st.dataframe(styled_df, use_container_width=True, hide_index=True)
+    st.dataframe(styled_df, width='stretch', hide_index=True)
     
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1029,7 +1029,7 @@ def render_visualizations(system_data):
         height=300
     )
     
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
     
     # Add current score badge if available
     if st.session_state.analysis_result:

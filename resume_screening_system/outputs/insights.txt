@@ -1,7 +1,7 @@
 RESUME SCREENING SYSTEM - EVALUATION REPORT
 ==================================================
 
-Generated on: 2027-01-01 12:54:18
+Generated on: 2027-01-01 23:42:56
 
 SKILL ANALYSIS
 --------------------
@@ -20,11 +20,11 @@ Top 5 Skills:
 
 RANKING QUALITY
 --------------------
-Mean Score: 0.216
-Score Range: 0.484
+Mean Score: 0.217
+Score Range: 0.485
 High Score Candidates: 0.0%
-Medium Score Candidates: 3.9%
-Low Score Candidates: 96.1%
+Medium Score Candidates: 4.4%
+Low Score Candidates: 95.6%
 
 CANDIDATE DISTRIBUTION
 -------------------------
