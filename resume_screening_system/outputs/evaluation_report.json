@@ -1,5 +1,5 @@
 {
-  "evaluation_date": "2027-01-01 12:54:18",
+  "evaluation_date": "2027-01-01 23:42:56",
   "system_performance": {},
   "skill_analysis": {
     "total_job_skills": 44,
@@ -113,14 +113,14 @@
     }
   },
   "ranking_quality": {
-    "mean_score": 0.21620375108085682,
-    "std_score": 0.07420906686058526,
+    "mean_score": 0.21694957155613592,
+    "std_score": 0.07556671637251498,
     "min_score": 0.15,
-    "max_score": 0.6339430547510135,
-    "score_range": 0.4839430547510135,
+    "max_score": 0.6345593179862273,
+    "score_range": 0.4845593179862273,
     "high_score_percentage": 0.0,
-    "medium_score_percentage": 0.03888888888888889,
-    "low_score_percentage": 0.9611111111111111
+    "medium_score_percentage": 0.044444444444444446,
+    "low_score_percentage": 0.9555555555555556
   },
   "candidate_distribution": {
     "candidates_per_job": {
@@ -138,17 +138,17 @@
       "Art Teacher": 15
     },
     "job_popularity": {
-      "Data Scientist": 0.2809481463808472,
-      "Machine Learning Engineer": 0.2725104527356625,
+      "Data Scientist": 0.2870722096324606,
+      "Machine Learning Engineer": 0.27251275802344155,
       "Front-End Developer": 0.18047619047619046,
-      "Back-End Developer": 0.23908762791171273,
-      "DevOps Engineer": 0.2210279357013572,
-      "Data Analyst": 0.22066014876088222,
-      "Product Manager": 0.219847266200123,
-      "Marketing Manager": 0.19531162273491467,
-      "Project Manager": 0.19774021334095176,
-      "Financial Analyst": 0.2005115582479826,
-      "UX Designer": 0.19918099333680014,
+      "Back-End Developer": 0.2389809340067651,
+      "DevOps Engineer": 0.2209293619728753,
+      "Data Analyst": 0.22099548892915785,
+      "Product Manager": 0.2219827958220538,
+      "Marketing Manager": 0.19582387022802694,
+      "Project Manager": 0.1977456147646806,
+      "Financial Analyst": 0.20055220880000796,
+      "UX Designer": 0.19918056887511365,
       "Art Teacher": 0.16714285714285715
     },
     "candidate_competition": {

@@ -266,7 +266,7 @@ def main():
                 color_discrete_sequence=['#1f77b4']
             )
             fig.update_layout(showlegend=False)
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
             
             # Top jobs by candidate interest
             st.subheader("Job Popularity")
@@ -283,7 +283,7 @@ def main():
                 title="Number of Candidates per Job",
                 color_discrete_sequence=['#ff7f0e']
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
         
         with tab2:
             st.header("Job Rankings")
@@ -316,7 +316,7 @@ def main():
                 candidate_df['Skill Match'] = candidate_df['Skill Match'].round(3)
                 candidate_df['Similarity'] = candidate_df['Similarity'].round(3)
                 
-                st.dataframe(candidate_df, use_container_width=True)
+                st.dataframe(candidate_df, width='stretch')
                 
                 # Detailed candidate view
                 st.subheader("Candidate Details")
@@ -392,7 +392,7 @@ def main():
             performance_df['Average Score'] = performance_df['Average Score'].round(3)
             performance_df['Best Score'] = performance_df['Best Score'].round(3)
             
-            st.dataframe(performance_df, use_container_width=True)
+            st.dataframe(performance_df, width='stretch')
             
             # Top performers chart
             st.subheader("Top Performing Candidates")
@@ -408,7 +408,7 @@ def main():
                 color='Average Score',
                 color_continuous_scale='viridis'
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
             
             # Experience vs Score analysis
             st.subheader("Experience vs Score Analysis")
@@ -434,7 +434,7 @@ def main():
                 title="Experience Years vs Average Score",
                 color_discrete_sequence=['#2ca02c']
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
         
         with tab4:
             st.header("Skill Analysis")
@@ -489,7 +489,7 @@ def main():
                     title="Top 10 Missing Skills",
                     color_discrete_sequence=['#d62728']
                 )
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width='stretch')
             
             # Skill diversity analysis
             st.subheader("Skill Diversity Analysis")
@@ -507,7 +507,7 @@ def main():
                 labels={'x': 'Diversity Score', 'y': 'Count'},
                 color_discrete_sequence=['#9467bd']
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
         
         with tab5:
             st.header("System Insights")
@@ -543,7 +543,7 @@ def main():
             
             fig = go.Figure(data=[go.Pie(labels=score_categories, values=score_percentages)])
             fig.update_layout(title="Score Distribution Categories")
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
             
             # Recommendations
             st.subheader("System Recommendations")
@@ -654,11 +654,11 @@ RECOMMENDATIONS:
         
         with col1:
             st.write("**Resumes Data**")
-            st.dataframe(resumes_df.head(), use_container_width=True)
+            st.dataframe(resumes_df.head(), width='stretch')
         
         with col2:
             st.write("**Job Descriptions**")
-            st.dataframe(jobs_df.head(), use_container_width=True)
+            st.dataframe(jobs_df.head(), width='stretch')
         
         # System features
         st.subheader("System Features")

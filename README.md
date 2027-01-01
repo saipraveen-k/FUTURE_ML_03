@@ -176,7 +176,7 @@ The system provides comprehensive metrics for recruitment optimization:
 ```
 KEY METRICS:
 - Skill Coverage Rate: 52.3%
-- Average Match Score: 0.216
+- Average Match Score: 0.217
 - High Score Candidates: 0.0%
 
 TOP CANDIDATES (average over all jobs):

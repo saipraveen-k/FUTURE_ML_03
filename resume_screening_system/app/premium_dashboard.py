@@ -514,7 +514,7 @@ def render_sidebar(system_data):
         "Analyze Resume",
         type="primary",
         key="analyze_button",
-        use_container_width=True
+        width='stretch'
     )
     
     if analyze_button and st.session_state.current_resume:
@@ -681,7 +681,7 @@ def render_ranking_table(system_data):
         return [''] * len(row)
     
     styled_df = df.style.apply(highlight_current, axis=1)
-    st.dataframe(styled_df, use_container_width=True)
+    st.dataframe(styled_df, width='stretch')
 
 # Visualization Section
 def render_visualizations(system_data):
@@ -713,7 +713,7 @@ def render_visualizations(system_data):
         font=dict(color='white')
     )
     
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width='stretch')
     
     # Add current score if available
     if st.session_state.analysis_result:
