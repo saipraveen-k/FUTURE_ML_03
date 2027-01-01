@@ -28,6 +28,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 # Import our modules
 from preprocess import TextPreprocessor
+from load_data import load_data as load_files
 from skill_extraction import SkillExtractor
 from vectorize import TextVectorizer
 from similarity import SimilarityCalculator
@@ -85,24 +86,7 @@ if 'evaluation_report' not in st.session_state:
 def load_data():
     """Load and cache the datasets."""
     try:
-        # Get the correct path to data files
-        data_dir = os.path.join(os.path.dirname(__file__), '..', 'data')
-        resumes_df = pd.read_csv(os.path.join(data_dir, 'resumes.csv'))
-        jobs_df = pd.read_csv(os.path.join(data_dir, 'job_descriptions.csv'))
-        
-        # Process the new job dataset format
-        # Map columns to expected format
-        jobs_df = jobs_df[['Job Id', 'Job Title', 'Job Description', 'skills']].copy()
-        jobs_df.columns = ['job_id', 'job_title', 'job_description', 'required_skills']
-        
-        # Clean up the skills column - remove quotes and extra formatting
-        jobs_df['required_skills'] = jobs_df['required_skills'].astype(str).str.replace('{', '').str.replace('}', '').str.replace('"', '').str.replace("'", '')
-        
-        # Take a sample of the dataset for manageable processing
-        if len(jobs_df) > 50:
-            jobs_df = jobs_df.sample(n=50, random_state=42).reset_index(drop=True)
-        
-        return resumes_df, jobs_df
+        return load_files(os.path.join(os.path.dirname(__file__), '..', 'data'))
     except FileNotFoundError:
         st.error("Data files not found. Please ensure the data files are in the correct location.")
         return None, None
@@ -128,7 +112,7 @@ def process_data(resumes_df, jobs_df, preprocessor, skill_extractor, vectorizer,
         
         # Extract skills
         resumes_df['extracted_skills'] = resumes_df['resume_text'].apply(skill_extractor.extract_skills)
-        jobs_df['extracted_skills'] = jobs_df['job_description'].apply(skill_extractor.extract_skills)
+        jobs_df['extracted_skills'] = (jobs_df['job_description'] + ' ' + jobs_df['required_skills']).apply(skill_extractor.extract_skills)
         
         # Vectorize texts
         all_texts = resumes_df['processed_text'].tolist() + jobs_df['processed_text'].tolist()

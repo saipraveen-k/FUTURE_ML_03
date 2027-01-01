@@ -6,6 +6,7 @@ nltk==3.8.1
 matplotlib==3.8.2
 seaborn==0.13.0
 streamlit==1.29.0
+pypdf==5.1.0
 wordcloud==1.9.2
 plotly==5.17.0
 jupyter==1.0.0

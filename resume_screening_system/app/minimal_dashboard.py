@@ -19,6 +19,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 # Import our modules
 from preprocess import TextPreprocessor
+from load_data import load_data as load_files, read_resume
 from skill_extraction import SkillExtractor
 from vectorize import TextVectorizer
 from similarity import SimilarityCalculator
@@ -563,18 +564,7 @@ def load_system_data():
     """Load and cache the system data and models"""
     try:
         # Load data
-        data_dir = os.path.join(os.path.dirname(__file__), '..', 'data')
-        resumes_df = pd.read_csv(os.path.join(data_dir, 'resumes.csv'))
-        jobs_df = pd.read_csv(os.path.join(data_dir, 'job_descriptions.csv'))
-        
-        # Process job dataset
-        jobs_df = jobs_df[['Job Id', 'Job Title', 'Job Description', 'skills']].copy()
-        jobs_df.columns = ['job_id', 'job_title', 'job_description', 'required_skills']
-        jobs_df['required_skills'] = jobs_df['required_skills'].astype(str).str.replace('{', '').str.replace('}', '').str.replace('"', '').str.replace("'", '')
-        
-        # Sample for performance
-        if len(jobs_df) > 50:
-            jobs_df = jobs_df.sample(n=50, random_state=42).reset_index(drop=True)
+        resumes_df, jobs_df = load_files(os.path.join(os.path.dirname(__file__), '..', 'data'))
         
         # Initialize models
         preprocessor = TextPreprocessor()
@@ -587,7 +577,7 @@ def load_system_data():
         resumes_df['processed_text'] = resumes_df['resume_text'].apply(preprocessor.preprocess)
         jobs_df['processed_text'] = jobs_df['job_description'].apply(preprocessor.preprocess)
         resumes_df['extracted_skills'] = resumes_df['resume_text'].apply(skill_extractor.extract_skills)
-        jobs_df['extracted_skills'] = jobs_df['job_description'].apply(skill_extractor.extract_skills)
+        jobs_df['extracted_skills'] = (jobs_df['job_description'] + ' ' + jobs_df['required_skills']).apply(skill_extractor.extract_skills)
         
         # Vectorize
         all_texts = resumes_df['processed_text'].tolist() + jobs_df['processed_text'].tolist()
@@ -784,10 +774,7 @@ def render_sidebar(system_data):
         
         if uploaded_file:
             try:
-                if uploaded_file.type == "text/plain":
-                    resume_text = uploaded_file.read().decode("utf-8")
-                else:
-                    resume_text = "PDF content would be parsed here. Please use text format for demo."
+                resume_text = read_resume(uploaded_file)
                 st.session_state.current_resume = resume_text
                 st.success("✅ Resume uploaded successfully!")
             except Exception as e:
@@ -818,7 +805,6 @@ def render_sidebar(system_data):
             st.session_state.analysis_result = result
             if result:
                 st.success("✅ Analysis completed!")
-                st.rerun()
     
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1074,7 +1060,6 @@ def render_business_section():
                     <div class="business-card-desc">Reduce screening time by up to 89% with AI-powered analysis</div>
                 </div>
             </div>
-            
             <div class="business-card">
                 <div class="business-card-icon">🎯</div>
                 <div class="business-card-content">
@@ -1082,7 +1067,6 @@ def render_business_section():
                     <div class="business-card-desc">Objective scoring ensures consistent and fair evaluation</div>
                 </div>
             </div>
-            
             <div class="business-card">
                 <div class="business-card-icon">🤖</div>
                 <div class="business-card-content">
@@ -1090,7 +1074,6 @@ def render_business_section():
                     <div class="business-card-desc">Automate repetitive screening tasks and focus on interviews</div>
                 </div>
             </div>
-            
             <div class="business-card">
                 <div class="business-card-icon">📊</div>
                 <div class="business-card-content">

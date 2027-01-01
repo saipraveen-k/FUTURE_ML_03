@@ -21,6 +21,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 # Import our modules
 from preprocess import TextPreprocessor
+from load_data import load_data as load_files, read_resume
 from skill_extraction import SkillExtractor
 from vectorize import TextVectorizer
 from similarity import SimilarityCalculator
@@ -308,18 +309,7 @@ def load_system_data():
     """Load and cache the system data and models"""
     try:
         # Load data
-        data_dir = os.path.join(os.path.dirname(__file__), '..', 'data')
-        resumes_df = pd.read_csv(os.path.join(data_dir, 'resumes.csv'))
-        jobs_df = pd.read_csv(os.path.join(data_dir, 'job_descriptions.csv'))
-        
-        # Process job dataset
-        jobs_df = jobs_df[['Job Id', 'Job Title', 'Job Description', 'skills']].copy()
-        jobs_df.columns = ['job_id', 'job_title', 'job_description', 'required_skills']
-        jobs_df['required_skills'] = jobs_df['required_skills'].astype(str).str.replace('{', '').str.replace('}', '').str.replace('"', '').str.replace("'", '')
-        
-        # Sample for performance
-        if len(jobs_df) > 50:
-            jobs_df = jobs_df.sample(n=50, random_state=42).reset_index(drop=True)
+        resumes_df, jobs_df = load_files(os.path.join(os.path.dirname(__file__), '..', 'data'))
         
         # Initialize models
         preprocessor = TextPreprocessor()
@@ -332,7 +322,7 @@ def load_system_data():
         resumes_df['processed_text'] = resumes_df['resume_text'].apply(preprocessor.preprocess)
         jobs_df['processed_text'] = jobs_df['job_description'].apply(preprocessor.preprocess)
         resumes_df['extracted_skills'] = resumes_df['resume_text'].apply(skill_extractor.extract_skills)
-        jobs_df['extracted_skills'] = jobs_df['job_description'].apply(skill_extractor.extract_skills)
+        jobs_df['extracted_skills'] = (jobs_df['job_description'] + ' ' + jobs_df['required_skills']).apply(skill_extractor.extract_skills)
         
         # Vectorize
         all_texts = resumes_df['processed_text'].tolist() + jobs_df['processed_text'].tolist()
@@ -505,11 +495,7 @@ def render_sidebar(system_data):
         
         if uploaded_file:
             try:
-                if uploaded_file.type == "text/plain":
-                    resume_text = uploaded_file.read().decode("utf-8")
-                else:
-                    # For PDF, we'll show a placeholder (in real app, use PDF parser)
-                    resume_text = "PDF content would be parsed here. Please use text format for demo."
+                resume_text = read_resume(uploaded_file)
                 st.session_state.current_resume = resume_text
                 st.success("Resume uploaded successfully!")
             except Exception as e:
@@ -537,7 +523,6 @@ def render_sidebar(system_data):
             st.session_state.analysis_result = result
             if result:
                 st.success("Analysis completed!")
-                st.rerun()
 
 # Metrics Section
 def render_metrics_section(analysis_result):
@@ -551,7 +536,7 @@ def render_metrics_section(analysis_result):
     with col1:
         st.markdown(f"""
         <div class="metric-card">
-            <div class="metric-icon">\ud83d\udcca</div>
+            <div class="metric-icon">📊</div>
             <div class="metric-value">{analysis_result['comprehensive_score']:.1%}</div>
             <div class="metric-label">Match Score</div>
         </div>
@@ -560,7 +545,7 @@ def render_metrics_section(analysis_result):
     with col2:
         st.markdown(f"""
         <div class="metric-card">
-            <div class="metric-icon">\ud83c\udfc6</div>
+            <div class="metric-icon">🏆</div>
             <div class="metric-value">#{analysis_result['rank']}</div>
             <div class="metric-label">Candidate Rank</div>
         </div>
@@ -572,7 +557,7 @@ def render_metrics_section(analysis_result):
         
         st.markdown(f"""
         <div class="metric-card">
-            <div class="metric-icon">\ud83d\udca1</div>
+            <div class="metric-icon">💡</div>
             <div class="metric-value" style="color: {confidence_color}">{confidence}</div>
             <div class="metric-label">Confidence Level</div>
         </div>
@@ -745,8 +730,7 @@ def render_visualizations(system_data):
 def render_business_section():
     st.markdown("""
     <div class="business-section">
-        <div class="business-title">\ud83d\udcbc Why This Matters</div>
-        
+        <div class="business-title">💼 Why This Matters</div>
         <div class="business-item">
             <div class="business-icon">\u26a1</div>
             <div>
@@ -754,25 +738,22 @@ def render_business_section():
                 Reduce screening time by up to 89% with AI-powered analysis
             </div>
         </div>
-        
         <div class="business-item">
-            <div class="business-icon">\ud83c\udfaf</div>
+            <div class="business-icon">🎯</div>
             <div>
                 <strong>Better Candidate Filtering</strong><br>
                 Objective scoring ensures consistent and fair evaluation
             </div>
         </div>
-        
         <div class="business-item">
-            <div class="business-icon">\ud83e\udd16</div>
+            <div class="business-icon">🤖</div>
             <div>
                 <strong>Reduced Manual Effort</strong><br>
                 Automate repetitive screening tasks and focus on high-value interviews
             </div>
         </div>
-        
         <div class="business-item">
-            <div class="business-icon">\ud83d\udcc8</div>
+            <div class="business-icon">📈</div>
             <div>
                 <strong>Data-Driven Decisions</strong><br>
                 Make hiring decisions based on comprehensive skill analysis
@@ -823,7 +804,7 @@ def main():
         <div style="text-align: center; padding: 50px; background: rgba(255,255,255,0.1); border-radius: 20px; margin: 50px 0;">
             <h2 style="color: white; font-size: 2rem; margin-bottom: 20px;">Welcome to AI Resume Screening</h2>
             <p style="color: white; font-size: 1.2rem; margin-bottom: 30px;">Upload or paste a resume to get started with intelligent candidate analysis</p>
-            <div style="font-size: 3rem;">{'\ud83c\udfaf'}</div>
+            <div style="font-size: 3rem;">{'🎯'}</div>
         </div>
         """, unsafe_allow_html=True)
     

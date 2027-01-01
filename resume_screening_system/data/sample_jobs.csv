@@ -1,0 +1,13 @@
+Job Id,Job Title,Job Description,skills
+1,Data Scientist,"We are looking for a data scientist to build predictive models and explain them to the business. You will clean data, test ideas and present results.","Python, SQL, Machine learning, scikit-learn, pandas, Tableau, Communication"
+2,Machine Learning Engineer,"You will take models from a notebook to production, automate their training and keep them healthy once they are live.","Python, TensorFlow, PyTorch, Docker, Kubernetes, MLOps, AWS"
+3,Front-End Developer,"Build accessible, fast pages with our design team and keep the component library in good shape.","JavaScript, TypeScript, React, HTML, CSS, GitHub"
+4,Back-End Developer,"Design and run the services behind our product, from the database to the public API.","Java, Spring, PostgreSQL, Redis, Docker, CI/CD"
+5,DevOps Engineer,"Own our deployment pipelines and cloud setup, and help every team release safely.","AWS, Terraform, Kubernetes, Jenkins, Docker, Ansible"
+6,Data Analyst,Answer questions from sales and operations with clear reports and dashboards.,"SQL, Excel, Power BI, Tableau, Analytical, Communication"
+7,Product Manager,"Decide what we build next by talking to customers, setting priorities and working with engineers.","Product management, Agile, Scrum, Stakeholder management, Strategy, Leadership"
+8,Marketing Manager,"Plan campaigns, manage the budget and report what worked.","Marketing, Strategy, Budgeting, Communication, Creativity"
+9,Project Manager,"Keep several client projects on time and on budget, and keep everyone informed.","Project management, Agile, Budgeting, Stakeholder management, Leadership"
+10,Financial Analyst,Build forecasts and explain the monthly results to department heads.,"Finance, Accounting, Excel, SQL, Analytical, Presentation"
+11,UX Designer,"Research how people use our app, sketch solutions and test them before we build.","Creativity, Communication, Collaboration, Presentation, HTML, CSS"
+12,Art Teacher,Teach drawing and painting to school classes and organise the yearly exhibition.,"Creativity, Communication, Time management"

@@ -1,22 +1,55 @@
 SKILL ANALYSIS REPORT
 ==============================
 
-Total Resume Skills: 100
-Total Job Skills: 11
-Common Skills: 11
-Missing Skills: 0
+Total Resume Skills: 36
+Total Job Skills: 44
+Common Skills: 23
+Missing Skills: 21
 
 Common Skills:
+  - agile
   - aws
-  - communication
-  - deep learning
-  - go
+  - collaboration
+  - docker
+  - excel
+  - java
+  - javascript
+  - kubernetes
+  - leadership
+  - machine learning
   - marketing
-  - negotiation
-  - presentation
-  - r
-  - sales
+  - mlops
+  - pandas
+  - power bi
+  - python
+  - pytorch
+  - react
+  - scikit-learn
+  - sql
+  - stakeholder management
   - strategy
+  - tableau
   - tensorflow
 
 Missing Skills:
+  - accounting
+  - analytical
+  - ansible
+  - budgeting
+  - communication
+  - creativity
+  - css
+  - finance
+  - git
+  - html
+  - jenkins
+  - presentation
+  - product management
+  - project management
+  - redis
+  - sales
+  - scrum
+  - spring
+  - terraform
+  - time management
+  - typescript

@@ -18,6 +18,7 @@ sys.path.append('src')
 
 # Import modules
 from preprocess import TextPreprocessor
+from load_data import load_data
 from skill_extraction import SkillExtractor
 from vectorize import TextVectorizer
 from similarity import SimilarityCalculator
@@ -46,23 +47,9 @@ def main():
     # Load data
     print("Loading data...")
     try:
-        resumes_df = pd.read_csv('data/resumes.csv')
-        jobs_df = pd.read_csv('data/job_descriptions.csv')
+        resumes_df, jobs_df = load_data('data')
         print(f"Loaded {len(resumes_df)} resumes and {len(jobs_df)} job descriptions")
         print()
-        
-        # Process the new job dataset format
-        # Map columns to expected format
-        jobs_df = jobs_df[['Job Id', 'Job Title', 'Job Description', 'skills']].copy()
-        jobs_df.columns = ['job_id', 'job_title', 'job_description', 'required_skills']
-        
-        # Clean up the skills column - remove quotes and extra formatting
-        jobs_df['required_skills'] = jobs_df['required_skills'].astype(str).str.replace('{', '').str.replace('}', '').str.replace('"', '').str.replace("'", '')
-        
-        # Take a sample of the dataset for manageable processing
-        if len(jobs_df) > 50:
-            jobs_df = jobs_df.sample(n=50, random_state=42).reset_index(drop=True)
-            print(f"Sampled {len(jobs_df)} job descriptions for processing")
         
     except FileNotFoundError as e:
         print(f"Error: {e}")
@@ -84,7 +71,7 @@ def main():
     resumes_df['extracted_skills'] = resumes_df['resume_text'].apply(skill_extractor.extract_skills)
     
     print("  - Extracting skills from job descriptions...")
-    jobs_df['extracted_skills'] = jobs_df['job_description'].apply(skill_extractor.extract_skills)
+    jobs_df['extracted_skills'] = (jobs_df['job_description'] + ' ' + jobs_df['required_skills']).apply(skill_extractor.extract_skills)
     
     # Step 3: Text vectorization
     print("  - Vectorizing texts...")
